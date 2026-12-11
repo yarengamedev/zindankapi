@@ -32,6 +32,26 @@ public class VRPlayer : MonoBehaviour
 
     static bool XRActive { get { return XRSettings.isDeviceActive; } }
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
+    static void AttachToMainCamera()
+    {
+        if (FindAnyObjectByType<VRPlayer>() != null) return;
+        var cam = Camera.main != null ? Camera.main : FindAnyObjectByType<Camera>();
+        if (cam == null) return;
+        Vector3 start = cam.transform.position;
+        RaycastHit hit;
+        Vector3 feet = Physics.Raycast(start, Vector3.down, out hit, 50f, ~0, QueryTriggerInteraction.Ignore) ? hit.point : start - Vector3.up * 1.65f;
+        var rig = new GameObject("CameraRig");
+        rig.transform.SetPositionAndRotation(feet + Vector3.up * 0.02f, Quaternion.Euler(0f, cam.transform.eulerAngles.y, 0f));
+        var offset = new GameObject("CameraOffset").transform;
+        offset.SetParent(rig.transform, false);
+        cam.transform.SetParent(offset, false);
+        cam.transform.localPosition = Vector3.zero;
+        cam.transform.localRotation = Quaternion.identity;
+        if (cam.nearClipPlane > 0.05f) cam.nearClipPlane = 0.05f;
+        rig.AddComponent<VRPlayer>();
+    }
+
     void Awake()
     {
         body = GetComponent<CharacterController>();

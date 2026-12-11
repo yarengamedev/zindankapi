@@ -1,0 +1,23 @@
+{
+    "name": "Zindankapi.XRSetup.Editor",
+    "references": [
+        "Unity.XR.Management",
+        "Unity.XR.Management.Editor",
+        "Unity.XR.OpenXR",
+        "Unity.XR.OpenXR.Editor"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "defineConstraints": [
+        "ZINDANKAPI_OPENXR"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.xr.openxr",
+            "expression": "1.0.0",
+            "define": "ZINDANKAPI_OPENXR"
+        }
+    ],
+    "autoReferenced": false
+}
